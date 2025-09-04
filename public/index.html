@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search MVP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-briefcase"></i> Job Search Platform</h1>
+            <p class="subtitle">Upload your CV and find your perfect job match</p>
+        </header>
+
+        <!-- Upload Form Section -->
+        <section id="upload-section" class="section">
+            <div class="card">
+                <h2><i class="fas fa-file-upload"></i> Upload Your CV & Preferences</h2>
+                <form id="cv-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="cv-file">
+                            <i class="fas fa-file-pdf"></i> Upload CV (PDF, DOC, DOCX)
+                        </label>
+                        <input type="file" id="cv-file" name="cv" accept=".pdf,.doc,.docx" required>
+                        <div class="file-info">
+                            <small>Supported formats: PDF, DOC, DOCX (Max 10MB)</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferred-role">
+                                <i class="fas fa-user-tie"></i> Preferred Role
+                            </label>
+                            <input type="text" id="preferred-role" name="preferredRole" placeholder="e.g., Software Engineer, Data Scientist" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferred-location">
+                                <i class="fas fa-map-marker-alt"></i> Preferred Location
+                            </label>
+                            <input type="text" id="preferred-location" name="preferredLocation" placeholder="e.g., San Francisco, Remote" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="min-salary">
+                                <i class="fas fa-dollar-sign"></i> Minimum Salary
+                            </label>
+                            <input type="number" id="min-salary" name="minSalary" placeholder="80000" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="max-salary">
+                                <i class="fas fa-dollar-sign"></i> Maximum Salary
+                            </label>
+                            <input type="number" id="max-salary" name="maxSalary" placeholder="150000" min="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Find Matching Jobs
+                    </button>
+                </form>
+
+                <div id="upload-status" class="status hidden"></div>
+            </div>
+        </section>
+
+        <!-- User Preferences Display -->
+        <section id="preferences-section" class="section hidden">
+            <div class="card">
+                <h3><i class="fas fa-user-cog"></i> Your Preferences</h3>
+                <div id="user-preferences" class="preferences-display"></div>
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section id="jobs-section" class="section hidden">
+            <div class="jobs-header">
+                <h2><i class="fas fa-list"></i> Matching Jobs</h2>
+                <div id="jobs-count" class="jobs-count"></div>
+            </div>
+            <div id="jobs-container" class="jobs-grid"></div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Finding your perfect job matches...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
